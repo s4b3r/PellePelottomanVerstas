@@ -1,0 +1,1691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌈 VibeCoder Showcase - Much Code, Very Wow!</title>
+    <!-- CDN Libraries -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.0.0/fonts/remixicon.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========== CSS VARIABLES - RETRO EDITION ========== */
+        :root {
+            --bg-primary: #000033;
+            --bg-secondary: #000066;
+            --bg-card: #000099;
+            --text-primary: #00ff00;
+            --text-secondary: #00ffff;
+            --accent: #ff00ff;
+            --accent-glow: rgba(255, 0, 255, 0.7);
+            --star-filled: #ffff00;
+            --star-empty: #666600;
+            --success: #00ff00;
+            --danger: #ff0000;
+            --border-radius: 0px;
+            --transition: all 0.2s ease;
+            --retro-border: 4px solid;
+            --neon-pink: #ff00ff;
+            --neon-cyan: #00ffff;
+            --neon-green: #00ff00;
+            --neon-yellow: #ffff00;
+        }
+
+        /* ========== RESET & BASE ========== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'VT323', monospace;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.6;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E👆%3C/text%3E%3C/svg%3E"), auto;
+            overflow-x: hidden;
+        }
+
+        /* ========== ANIMATED BACKGROUND ========== */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 255, 0, 0.03) 2px,
+                    rgba(0, 255, 0, 0.03) 4px
+                );
+            pointer-events: none;
+            z-index: 9999;
+            animation: scanlines 0.1s linear infinite;
+        }
+
+        @keyframes scanlines {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(4px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== RAINBOW TEXT ========== */
+        .rainbow-text {
+            background: linear-gradient(90deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #8b00ff, #ff0000);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: rainbow-shift 3s linear infinite;
+        }
+
+        @keyframes rainbow-shift {
+            0% { background-position: 0% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* ========== MARQUEE ========== */
+        .marquee-container {
+            background: linear-gradient(90deg, #ff0000, #ff00ff, #0000ff);
+            padding: 8px 0;
+            overflow: hidden;
+            border-bottom: 4px solid var(--neon-yellow);
+        }
+
+        .marquee {
+            display: flex;
+            animation: marquee 20s linear infinite;
+            white-space: nowrap;
+        }
+
+        .marquee span {
+            padding: 0 50px;
+            font-family: 'Comic Neue', cursive;
+            font-size: 20px;
+            color: white;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ========== HOW TO RUN BANNER ========== */
+        .how-to-run {
+            background: #000;
+            border: var(--retro-border) var(--neon-green);
+            padding: 15px 20px;
+            text-align: center;
+            font-size: 18px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            animation: border-flash 1s infinite;
+        }
+
+        @keyframes border-flash {
+            0%, 100% { border-color: var(--neon-green); }
+            25% { border-color: var(--neon-pink); }
+            50% { border-color: var(--neon-cyan); }
+            75% { border-color: var(--neon-yellow); }
+        }
+
+        .how-to-run strong {
+            color: var(--neon-yellow);
+            text-shadow: 0 0 10px var(--neon-yellow);
+        }
+
+        /* ========== HEADER ========== */
+        .header {
+            background: linear-gradient(180deg, #000066 0%, #000033 100%);
+            padding: 40px 20px;
+            border-bottom: 4px dashed var(--neon-pink);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '⭐';
+            position: absolute;
+            font-size: 100px;
+            opacity: 0.1;
+            animation: float-stars 5s ease-in-out infinite;
+            left: 10%;
+            top: 20%;
+        }
+
+        .header::after {
+            content: '🚀';
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.1;
+            animation: float-stars 4s ease-in-out infinite reverse;
+            right: 10%;
+            top: 30%;
+        }
+
+        @keyframes float-stars {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-shadow: 
+                4px 4px 0 var(--neon-pink),
+                -2px -2px 0 var(--neon-cyan);
+            animation: glitch 2s infinite;
+        }
+
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-5px, 2px); }
+            94% { transform: translate(5px, -2px); }
+            96% { transform: translate(-3px, -1px); }
+            98% { transform: translate(3px, 1px); }
+        }
+
+        .header p {
+            color: var(--neon-cyan);
+            font-size: 1.5rem;
+            text-shadow: 0 0 10px var(--neon-cyan);
+        }
+
+        /* ========== FLOATING MEMES ========== */
+        .floating-meme {
+            position: fixed;
+            font-size: 40px;
+            opacity: 0.6;
+            pointer-events: none;
+            z-index: 0;
+            animation: float-meme 15s ease-in-out infinite;
+        }
+
+        @keyframes float-meme {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-30px) rotate(5deg); }
+            50% { transform: translateY(-10px) rotate(-5deg); }
+            75% { transform: translateY(-25px) rotate(3deg); }
+        }
+
+        /* ========== CONTROLS BAR ========== */
+        .controls {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--neon-cyan);
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--neon-green);
+            font-size: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 14px 14px 50px;
+            background: #000;
+            border: 3px solid var(--neon-green);
+            border-radius: 0;
+            color: var(--neon-green);
+            font-family: 'VT323', monospace;
+            font-size: 20px;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 0 20px var(--neon-green), inset 0 0 20px rgba(0, 255, 0, 0.1);
+        }
+
+        .search-box input::placeholder {
+            color: #006600;
+        }
+
+        .sort-select {
+            padding: 14px 20px;
+            background: #000;
+            border: 3px solid var(--neon-pink);
+            color: var(--neon-pink);
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .sort-select:hover {
+            box-shadow: 0 0 15px var(--neon-pink);
+        }
+
+        .btn {
+            padding: 14px 24px;
+            border: 3px solid;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: #000;
+            border-color: var(--neon-yellow);
+            color: var(--neon-yellow);
+        }
+
+        .btn-primary:hover {
+            background: var(--neon-yellow);
+            color: #000;
+            box-shadow: 0 0 30px var(--neon-yellow);
+            animation: shake 0.3s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .stats {
+            color: var(--neon-cyan);
+            font-size: 20px;
+            text-shadow: 0 0 5px var(--neon-cyan);
+        }
+
+        /* ========== CARD GRID ========== */
+        .grid-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 24px;
+        }
+
+        /* ========== CARD STYLES ========== */
+        .card {
+            background: linear-gradient(135deg, #000066 0%, #000033 100%);
+            border: 4px solid var(--neon-pink);
+            overflow: hidden;
+            transition: var(--transition);
+            position: relative;
+            opacity: 1;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(
+                transparent,
+                var(--neon-pink),
+                transparent 30%
+            );
+            animation: rotate-border 4s linear infinite;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 4px;
+            background: linear-gradient(135deg, #000066 0%, #000033 100%);
+            z-index: 0;
+        }
+
+        @keyframes rotate-border {
+            100% { transform: rotate(360deg); }
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 20px var(--neon-pink),
+                0 0 40px var(--neon-cyan),
+                0 0 60px var(--neon-green);
+        }
+
+        .card > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background: #000;
+            display: block;
+            border-bottom: 3px dashed var(--neon-cyan);
+            image-rendering: pixelated;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            padding: 4px 12px;
+            background: transparent;
+            border: 2px solid var(--neon-cyan);
+            font-size: 16px;
+            color: var(--neon-cyan);
+            font-weight: 500;
+            animation: tag-pulse 2s infinite;
+        }
+
+        @keyframes tag-pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .card-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--neon-yellow);
+            text-shadow: 2px 2px 0 #000;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-author {
+            color: var(--neon-green);
+            font-size: 18px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .card-description {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 16px;
+            border-top: 2px dashed var(--neon-pink);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .html-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background: var(--neon-green);
+            color: #000;
+            padding: 4px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 10;
+            animation: badge-pulse 2s infinite;
+        }
+
+        @keyframes badge-pulse {
+            0%, 100% { box-shadow: 0 0 5px var(--neon-green); }
+            50% { box-shadow: 0 0 15px var(--neon-green); }
+        }
+
+        /* ========== STAR RATING ========== */
+        .star-rating {
+            display: flex;
+            gap: 4px;
+        }
+
+        .star-rating i {
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.1s ease;
+            color: var(--star-empty);
+        }
+
+        .star-rating i.filled {
+            color: var(--star-filled);
+            text-shadow: 0 0 15px var(--star-filled);
+            animation: star-bounce 0.3s ease;
+        }
+
+        @keyframes star-bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        .star-rating i:hover {
+            transform: scale(1.3) rotate(15deg);
+            color: var(--star-filled);
+        }
+
+        .card-link {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            transition: var(--transition);
+            border: 2px solid var(--neon-green);
+            padding: 5px 10px;
+            background: transparent;
+            cursor: pointer;
+            font-family: 'VT323', monospace;
+        }
+
+        .card-link:hover {
+            background: var(--neon-green);
+            color: #000;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        /* ========== MODAL ========== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: #000033;
+            border: 4px solid var(--neon-pink);
+            padding: 32px;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9);
+            transition: var(--transition);
+            box-shadow: 0 0 50px var(--neon-pink);
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal h2 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1rem;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--neon-yellow);
+        }
+
+        .modal h2 i {
+            color: var(--neon-pink);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--neon-cyan);
+            font-size: 18px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            background: #000;
+            border: 3px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'VT323', monospace;
+            font-size: 18px;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            box-shadow: 0 0 15px var(--neon-green);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+            margin-top: 24px;
+        }
+
+        .btn-secondary {
+            background: #000;
+            border-color: var(--neon-cyan);
+            color: var(--neon-cyan);
+        }
+
+        .btn-secondary:hover {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        /* ========== VIEW PROJECT MODAL ========== */
+        .view-modal {
+            max-width: 800px;
+        }
+
+        .view-modal-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border: 3px solid var(--neon-cyan);
+            margin-bottom: 20px;
+        }
+
+        .view-modal-details {
+            display: grid;
+            gap: 15px;
+        }
+
+        .view-modal-title {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            color: var(--neon-yellow);
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .view-modal-author {
+            color: var(--neon-green);
+            font-size: 20px;
+        }
+
+        .view-modal-description {
+            color: var(--neon-cyan);
+            font-size: 20px;
+            line-height: 1.6;
+        }
+
+        .view-modal-link {
+            display: inline-block;
+            padding: 15px 30px;
+            background: var(--neon-green);
+            color: #000;
+            text-decoration: none;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 12px;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .view-modal-link:hover {
+            box-shadow: 0 0 30px var(--neon-green);
+            transform: scale(1.05);
+        }
+
+        /* ========== CONFETTI ========== */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            animation: confetti-fall 3s ease-out forwards;
+        }
+
+        @keyframes confetti-fall {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(1080deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        /* ========== MEME EXPLOSION ========== */
+        .meme-explosion {
+            position: fixed;
+            font-size: 60px;
+            pointer-events: none;
+            z-index: 10000;
+            animation: meme-explode 1s ease-out forwards;
+        }
+
+        @keyframes meme-explode {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(3) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* ========== EMPTY STATE ========== */
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--neon-cyan);
+            grid-column: 1 / -1;
+        }
+
+        .empty-state i {
+            font-size: 80px;
+            margin-bottom: 16px;
+            animation: sad-wobble 2s infinite;
+        }
+
+        @keyframes sad-wobble {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+
+        .empty-state h3 {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--neon-pink);
+        }
+
+        /* ========== DEMO SCRIPT FOOTER ========== */
+        .demo-footer {
+            background: #000;
+            border-top: 4px solid var(--neon-yellow);
+            padding: 40px 20px;
+            margin-top: 60px;
+        }
+
+        .demo-footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .demo-footer h2 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--neon-pink);
+            font-size: 1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .demo-footer ol {
+            padding-left: 24px;
+            color: var(--neon-cyan);
+            font-size: 18px;
+        }
+
+        .demo-footer li {
+            margin-bottom: 16px;
+            border-left: 3px solid var(--neon-green);
+            padding-left: 15px;
+        }
+
+        .demo-footer code {
+            background: #000;
+            border: 2px solid var(--neon-green);
+            padding: 2px 8px;
+            color: var(--neon-green);
+        }
+
+        /* ========== DELETE BUTTON ========== */
+        .card-delete {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 36px;
+            height: 36px;
+            background: #000;
+            border: 3px solid var(--danger);
+            color: var(--danger);
+            cursor: pointer;
+            opacity: 0;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+        }
+
+        .card:hover .card-delete {
+            opacity: 1;
+        }
+
+        .card-delete:hover {
+            background: var(--danger);
+            color: #000;
+            box-shadow: 0 0 15px var(--danger);
+        }
+
+        /* ========== FALLBACK SECTION ========== */
+        .fallback-section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #000;
+            border: 3px dashed var(--neon-yellow);
+        }
+
+        .fallback-section h3 {
+            font-family: 'Press Start 2P', cursive;
+            color: var(--neon-yellow);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        .fallback-section ul {
+            color: var(--neon-cyan);
+            font-size: 18px;
+            padding-left: 25px;
+        }
+
+        .fallback-section li {
+            margin-bottom: 10px;
+        }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+            }
+            
+            .search-box {
+                width: 100%;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .floating-meme {
+                display: none;
+            }
+        }
+
+        /* ========== DOGE MODE ========== */
+        .doge-mode body {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ctext y='24' font-size='24'%3E🐕%3C/text%3E%3C/svg%3E"), auto;
+        }
+
+        /* ========== VISITOR COUNTER ========== */
+        .visitor-counter {
+            text-align: center;
+            padding: 20px;
+            font-size: 18px;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            max-width: 300px;
+            margin: 20px auto;
+            animation: counter-blink 1s infinite;
+        }
+
+        @keyframes counter-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .visitor-counter img {
+            image-rendering: pixelated;
+        }
+    </style>
+</head>
+<body>
+    <!-- FLOATING MEMES -->
+    <div class="floating-meme" style="left: 5%; top: 20%;">🐸</div>
+    <div class="floating-meme" style="right: 8%; top: 40%; animation-delay: -3s;">💀</div>
+    <div class="floating-meme" style="left: 3%; bottom: 30%; animation-delay: -5s;">🗿</div>
+    <div class="floating-meme" style="right: 5%; bottom: 20%; animation-delay: -7s;">👽</div>
+
+    <!-- MARQUEE -->
+    <div class="marquee-container">
+        <div class="marquee">
+            <span>🚀 WELCOME TO THE VIBE ZONE 🚀</span>
+            <span>💻 MUCH CODE VERY WOW 💻</span>
+            <span>🎮 SUBMIT YOUR PROJECTS 🎮</span>
+            <span>⭐ RATE YOUR PEERS ⭐</span>
+            <span>🌈 INTERNET IS BEAUTIFUL 🌈</span>
+            <span>🐕 SUCH HACKATHON 🐕</span>
+            <span>🔥 THIS IS FINE 🔥</span>
+            <span>🚀 WELCOME TO THE VIBE ZONE 🚀</span>
+            <span>💻 MUCH CODE VERY WOW 💻</span>
+            <span>🎮 SUBMIT YOUR PROJECTS 🎮</span>
+            <span>⭐ RATE YOUR PEERS ⭐</span>
+            <span>🌈 INTERNET IS BEAUTIFUL 🌈</span>
+        </div>
+    </div>
+
+    <!-- HOW TO RUN SECTION -->
+    <div class="how-to-run">
+        <strong>🚀 HOW TO RUN:</strong> Just open this <code>index.html</code> file in any modern browser. No server needed! Data persists in localStorage. Press <code>Ctrl+K</code> to search!
+    </div>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="header-content">
+            <h1 class="rainbow-text">⚡ VIBECODER SHOWCASE ⚡</h1>
+            <p>✨ Discover and rate EPIC projects from fellow vibecoders! Much talent, very impressive! ✨</p>
+        </div>
+    </header>
+
+    <!-- VISITOR COUNTER (Retro style) -->
+    <div class="visitor-counter">
+        <div>👁️ YOU ARE VISITOR #<span id="visitorCount">1337</span> 👁️</div>
+        <div style="font-size: 14px; margin-top: 5px; color: var(--neon-pink);">[ Site best viewed in Netscape Navigator ]</div>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="controls">
+        <div class="search-box">
+            <i class="ri-search-line"></i>
+            <input type="text" id="searchInput" placeholder=">> SEARCH BY TITLE, AUTHOR, OR DESCRIPTION...">
+        </div>
+        <select class="sort-select" id="sortSelect">
+            <option value="newest">📅 NEWEST FIRST</option>
+            <option value="oldest">📆 OLDEST FIRST</option>
+            <option value="rating">⭐ HIGHEST RATED</option>
+            <option value="name">🔤 ALPHABETICAL</option>
+        </select>
+        <button class="btn btn-primary" id="addBtn">
+            <i class="ri-add-line"></i> ADD PROJECT
+        </button>
+        <span class="stats" id="statsText">0 PROJECTS</span>
+    </div>
+
+    <!-- CARD GRID -->
+    <div class="grid-container">
+        <div class="card-grid" id="cardGrid"></div>
+    </div>
+
+    <!-- ADD PROJECT MODAL -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h2><i class="ri-add-circle-line"></i> ADD NEW PROJECT</h2>
+            <form id="addForm">
+                <div class="form-group">
+                    <label for="projectTitle">PROJECT TITLE *</label>
+                    <input type="text" id="projectTitle" required placeholder="My Epic Hackathon Project">
+                </div>
+                <div class="form-group">
+                    <label for="projectAuthor">AUTHOR NAME *</label>
+                    <input type="text" id="projectAuthor" required placeholder="Hackerman">
+                </div>
+                <div class="form-group">
+                    <label for="projectUrl">PROJECT URL</label>
+                    <input type="url" id="projectUrl" placeholder="https://github.com/your/project">
+                </div>
+                <div class="form-group">
+                    <label for="projectImage">PREVIEW IMAGE URL</label>
+                    <input type="url" id="projectImage" placeholder="https://example.com/preview.jpg">
+                </div>
+                <div class="form-group">
+                    <label for="projectDescription">DESCRIPTION</label>
+                    <textarea id="projectDescription" placeholder="Such description, very informative, wow..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="projectCategory">CATEGORY</label>
+                    <select id="projectCategory">
+                        <option value="Web App">🌐 Web App</option>
+                        <option value="Game">🎮 Game</option>
+                        <option value="Tool">🔧 Tool</option>
+                        <option value="AI/ML">🤖 AI/ML</option>
+                        <option value="Data Viz">📊 Data Viz</option>
+                        <option value="Meme">🐸 Meme</option>
+                        <option value="Other">❓ Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="projectHtmlFile">📄 UPLOAD HTML FILE (Optional)</label>
+                    <input type="file" id="projectHtmlFile" accept=".html,.htm" style="padding: 10px;">
+                    <small style="color: var(--neon-cyan); display: block; margin-top: 5px;">Upload your vibe-coded HTML masterpiece!</small>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">CANCEL</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="ri-check-line"></i> SUBMIT
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- VIEW PROJECT MODAL -->
+    <div class="modal-overlay" id="viewModalOverlay">
+        <div class="modal view-modal">
+            <h2><i class="ri-eye-line"></i> PROJECT DETAILS</h2>
+            <img id="viewModalImage" class="view-modal-image" src="" alt="Project Preview">
+            <div class="view-modal-details">
+                <div class="view-modal-title" id="viewModalTitle"></div>
+                <div class="view-modal-author" id="viewModalAuthor"></div>
+                <div class="tag" id="viewModalCategory" style="display: inline-block;"></div>
+                <div class="view-modal-description" id="viewModalDescription"></div>
+                <div class="star-rating view-modal-rating" id="viewModalRating"></div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <a id="viewModalHtmlLink" class="view-modal-link" href="#" target="_blank" rel="noopener" style="background: var(--neon-cyan); display: none;">
+                        📄 OPEN HTML
+                    </a>
+                    <a id="viewModalLink" class="view-modal-link" href="#" target="_blank" rel="noopener">
+                        🚀 VISIT PROJECT
+                    </a>
+                    <button class="btn btn-secondary" id="closeViewBtn">CLOSE</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DEMO SCRIPT FOOTER -->
+    <footer class="demo-footer">
+        <div class="demo-footer-content">
+            <h2><i class="ri-movie-line"></i> 30-SECOND DEMO SCRIPT</h2>
+            <ol>
+                <li><strong>OPEN:</strong> "Welcome to VibeCoder Showcase - the most EPIC place to collect hackathon submissions!" 🎉</li>
+                <li><strong>HOVER:</strong> "Check out these RADICAL hover effects with spinning neon borders!" <em>(hover over any card)</em> ✨</li>
+                <li><strong>RATE:</strong> "Let me give this project 5 stars..." <em>(click 5th star - MEME EXPLOSION!)</em> 🌟</li>
+                <li><strong>VIEW:</strong> "Click VIEW to see project details in a modal!" <em>(click View button)</em> 👁️</li>
+                <li><strong>SEARCH:</strong> "I can search by author..." <em>(type "Sarah" in search box)</em> 🔍</li>
+                <li><strong>ADD:</strong> "And submit new vibe-coded creations!" <em>(click Add Project)</em> ➕</li>
+                <li><strong>PERSISTENCE:</strong> "Everything saves to localStorage - refresh and it's still here!" 💾</li>
+            </ol>
+        </div>
+    </footer>
+
+    <!-- FALLBACK SECTION -->
+    <div class="fallback-section">
+        <h3>⚠️ IF SOMETHING BREAKS:</h3>
+        <ul>
+            <li>🔄 Try refreshing the page (F5)</li>
+            <li>🗑️ Clear localStorage: Open DevTools (F12) → Console → Type <code>localStorage.clear()</code> → Refresh</li>
+            <li>🌐 If images don't load, they'll show placeholder text</li>
+            <li>📱 Works best on desktop Chrome/Firefox/Edge</li>
+            <li>🐛 Check Console (F12) for any error messages</li>
+        </ul>
+    </div>
+
+    <script>
+        // ========== API CONFIGURATION ==========
+        const API_BASE = '/api';
+
+        // ========== MEME ARRAYS ==========
+        const CELEBRATION_MEMES = ['🎉', '🚀', '💯', '🔥', '⭐', '✨', '🌟', '💫', '🎊', '🏆', '👑', '💎'];
+        const FIVE_STAR_MEMES = ['🐕', '🌈', '💀', '🗿', '😎', '🤯', '🎸', '🦄'];
+
+        // ========== STATE MANAGEMENT (API-BASED) ==========
+        const VISITOR_KEY = 'vibecoder_visitor_count';
+        let projects = [];
+        let isLoading = false;
+
+        // API Helper functions
+        async function apiRequest(endpoint, options = {}) {
+            const url = `${API_BASE}${endpoint}`;
+            const config = {
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                ...options,
+            };
+            if (options.body && typeof options.body === 'object') {
+                config.body = JSON.stringify(options.body);
+            }
+            const response = await fetch(url, config);
+            if (!response.ok) {
+                throw new Error(`API Error: ${response.status}`);
+            }
+            return response.json();
+        }
+
+        async function loadProjects() {
+            try {
+                isLoading = true;
+                showLoadingState();
+                projects = await apiRequest('/projects');
+                return projects;
+            } catch (err) {
+                console.error('Failed to load projects:', err);
+                showErrorState('Failed to load projects. Is the server running?');
+                return [];
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        async function createProject(projectData) {
+            try {
+                const newProject = await apiRequest('/projects', {
+                    method: 'POST',
+                    body: projectData
+                });
+                projects.unshift(newProject);
+                return newProject;
+            } catch (err) {
+                console.error('Failed to create project:', err);
+                throw err;
+            }
+        }
+
+        async function updateProjectRating(projectId, rating) {
+            try {
+                await apiRequest(`/projects/${projectId}`, {
+                    method: 'PUT',
+                    body: { rating }
+                });
+                const project = projects.find(p => p.id === projectId);
+                if (project) project.rating = rating;
+            } catch (err) {
+                console.error('Failed to update rating:', err);
+                throw err;
+            }
+        }
+
+        async function deleteProject(projectId) {
+            try {
+                await apiRequest(`/projects/${projectId}`, {
+                    method: 'DELETE'
+                });
+                projects = projects.filter(p => p.id !== projectId);
+            } catch (err) {
+                console.error('Failed to delete project:', err);
+                throw err;
+            }
+        }
+
+        async function uploadProjectHtml(projectId, htmlContent) {
+            try {
+                const result = await apiRequest(`/projects/${projectId}/html`, {
+                    method: 'POST',
+                    body: { html: htmlContent }
+                });
+                const project = projects.find(p => p.id === projectId);
+                if (project) project.hasHtmlFile = true;
+                return result;
+            } catch (err) {
+                console.error('Failed to upload HTML:', err);
+                throw err;
+            }
+        }
+
+        function showLoadingState() {
+            const cardGrid = document.getElementById('cardGrid');
+            cardGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="ri-loader-4-line" style="animation: spin 1s linear infinite;"></i>
+                    <h3>LOADING PROJECTS...</h3>
+                    <p>Please wait, fetching from server... 🚀</p>
+                </div>
+            `;
+        }
+
+        function showErrorState(message) {
+            const cardGrid = document.getElementById('cardGrid');
+            cardGrid.innerHTML = `
+                <div class="empty-state">
+                    <i class="ri-error-warning-line" style="color: var(--danger);"></i>
+                    <h3>ERROR!</h3>
+                    <p>${message}</p>
+                    <button class="btn btn-primary" onclick="init()" style="margin-top: 20px;">
+                        <i class="ri-refresh-line"></i> RETRY
+                    </button>
+                </div>
+            `;
+        }
+
+        // Initialize visitor counter (still localStorage since it's client-specific)
+        function initVisitorCounter() {
+            let count = parseInt(localStorage.getItem(VISITOR_KEY) || '1337');
+            count++;
+            localStorage.setItem(VISITOR_KEY, count.toString());
+            document.getElementById('visitorCount').textContent = count.toLocaleString();
+        }
+
+        initVisitorCounter();
+
+        // ========== DOM ELEMENTS ==========
+        const cardGrid = document.getElementById('cardGrid');
+        const searchInput = document.getElementById('searchInput');
+        const sortSelect = document.getElementById('sortSelect');
+        const addBtn = document.getElementById('addBtn');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const viewModalOverlay = document.getElementById('viewModalOverlay');
+        const addForm = document.getElementById('addForm');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const closeViewBtn = document.getElementById('closeViewBtn');
+        const statsText = document.getElementById('statsText');
+
+        // ========== RENDER FUNCTIONS ==========
+        function renderCard(project) {
+            const stars = Array(5).fill(0).map((_, i) => 
+                `<i class="ri-star-${i < project.rating ? 'fill filled' : 'line'}" data-rating="${i + 1}"></i>`
+            ).join('');
+
+            const categoryEmoji = getCategoryEmoji(project.category);
+
+            return `
+                <div class="card" data-id="${project.id}">
+                    <button class="card-delete" title="Delete project">
+                        <i class="ri-delete-bin-line"></i>
+                    </button>
+                    ${project.hasHtmlFile ? `<span class="html-badge" title="Has uploaded HTML">📄 HTML</span>` : ''}
+                    <img class="card-image" src="${project.image || 'https://picsum.photos/seed/' + project.id + '/400/300'}" 
+                         alt="${project.title}" 
+                         onerror="this.src='https://via.placeholder.com/400x300/000033/00ff00?text=NO+PREVIEW'">
+                    <div class="card-content">
+                        <div class="card-tags">
+                            <span class="tag">${categoryEmoji} ${project.category || 'Other'}</span>
+                        </div>
+                        <h3 class="card-title">${escapeHtml(project.title)}</h3>
+                        <p class="card-author">
+                            <i class="ri-user-line"></i> ${escapeHtml(project.author)}
+                        </p>
+                        <p class="card-description">${escapeHtml(project.description || 'No description provided. Much mystery!')}</p>
+                        <div class="card-footer">
+                            <div class="star-rating" data-project-id="${project.id}">
+                                ${stars}
+                            </div>
+                            <div class="card-actions">
+                                ${project.hasHtmlFile ? `<button class="card-link open-html-btn" data-project-id="${project.id}" title="Open HTML">
+                                    <i class="ri-file-code-line"></i>
+                                </button>` : ''}
+                                <button class="card-link view-project-btn" data-project-id="${project.id}">
+                                    VIEW <i class="ri-arrow-right-line"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getCategoryEmoji(category) {
+            const emojis = {
+                'Web App': '🌐',
+                'Game': '🎮',
+                'Tool': '🔧',
+                'AI/ML': '🤖',
+                'Data Viz': '📊',
+                'Meme': '🐸',
+                'Other': '❓'
+            };
+            return emojis[category] || '❓';
+        }
+
+        function renderProjects(projectList) {
+            if (projectList.length === 0) {
+                cardGrid.innerHTML = `
+                    <div class="empty-state">
+                        <i class="ri-ghost-line"></i>
+                        <h3>NO PROJECTS FOUND</h3>
+                        <p>Much empty, very sad. Add a project or adjust your search! 🐕</p>
+                    </div>
+                `;
+            } else {
+                cardGrid.innerHTML = projectList.map(renderCard).join('');
+            }
+            statsText.textContent = `${projectList.length} PROJECT${projectList.length !== 1 ? 'S' : ''}`;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ========== FILTERING & SORTING ==========
+        function getFilteredAndSortedProjects() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const sortBy = sortSelect.value;
+
+            let filtered = projects.filter(p => {
+                if (!searchTerm) return true;
+                return (
+                    p.title.toLowerCase().includes(searchTerm) ||
+                    p.author.toLowerCase().includes(searchTerm) ||
+                    (p.description && p.description.toLowerCase().includes(searchTerm)) ||
+                    (p.category && p.category.toLowerCase().includes(searchTerm))
+                );
+            });
+
+            filtered.sort((a, b) => {
+                switch (sortBy) {
+                    case 'newest': return b.createdAt - a.createdAt;
+                    case 'oldest': return a.createdAt - b.createdAt;
+                    case 'rating': return b.rating - a.rating;
+                    case 'name': return a.title.localeCompare(b.title);
+                    default: return 0;
+                }
+            });
+
+            return filtered;
+        }
+
+        function updateDisplay() {
+            renderProjects(getFilteredAndSortedProjects());
+        }
+
+        // ========== CONFETTI EFFECT ==========
+        function createConfetti(x, y) {
+            const emojis = ['⭐', '✨', '🌟', '💫', '🎉', '🎊', '💥', '🔥'];
+            const container = document.createElement('div');
+            container.className = 'confetti';
+            container.style.left = x + 'px';
+            container.style.top = y + 'px';
+            document.body.appendChild(container);
+
+            for (let i = 0; i < 30; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                piece.style.fontSize = (20 + Math.random() * 20) + 'px';
+                piece.style.left = (Math.random() - 0.5) * 300 + 'px';
+                piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+                piece.style.animationDelay = (Math.random() * 0.5) + 's';
+                container.appendChild(piece);
+            }
+
+            setTimeout(() => container.remove(), 4000);
+        }
+
+        // ========== MEME EXPLOSION ==========
+        function createMemeExplosion(x, y) {
+            const memes = FIVE_STAR_MEMES;
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const meme = document.createElement('div');
+                    meme.className = 'meme-explosion';
+                    meme.textContent = memes[Math.floor(Math.random() * memes.length)];
+                    meme.style.left = (x + (Math.random() - 0.5) * 100) + 'px';
+                    meme.style.top = (y + (Math.random() - 0.5) * 100) + 'px';
+                    document.body.appendChild(meme);
+                    setTimeout(() => meme.remove(), 1000);
+                }, i * 100);
+            }
+        }
+
+        // ========== VIEW PROJECT MODAL ==========
+        function openViewModal(projectId) {
+            const project = projects.find(p => p.id === projectId);
+            if (!project) return;
+
+            document.getElementById('viewModalImage').src = project.image || 'https://picsum.photos/seed/' + project.id + '/800/400';
+            document.getElementById('viewModalTitle').textContent = project.title;
+            document.getElementById('viewModalAuthor').innerHTML = `<i class="ri-user-line"></i> By: ${escapeHtml(project.author)}`;
+            document.getElementById('viewModalCategory').textContent = getCategoryEmoji(project.category) + ' ' + (project.category || 'Other');
+            document.getElementById('viewModalDescription').textContent = project.description || 'No description provided. Much mystery!';
+            
+            const ratingContainer = document.getElementById('viewModalRating');
+            const stars = Array(5).fill(0).map((_, i) => 
+                `<i class="ri-star-${i < project.rating ? 'fill filled' : 'line'}" data-rating="${i + 1}" data-project-id="${project.id}"></i>`
+            ).join('');
+            ratingContainer.innerHTML = stars;
+
+            const linkBtn = document.getElementById('viewModalLink');
+            if (project.url) {
+                linkBtn.href = project.url;
+                linkBtn.style.display = 'inline-block';
+            } else {
+                linkBtn.style.display = 'none';
+            }
+
+            // Handle HTML file button
+            const htmlBtn = document.getElementById('viewModalHtmlLink');
+            if (htmlBtn) {
+                if (project.hasHtmlFile) {
+                    htmlBtn.href = `/projects/${project.id}.html`;
+                    htmlBtn.style.display = 'inline-block';
+                } else {
+                    htmlBtn.style.display = 'none';
+                }
+            }
+
+            viewModalOverlay.classList.add('active');
+        }
+
+        function closeViewModal() {
+            viewModalOverlay.classList.remove('active');
+        }
+
+        // ========== UPDATE SINGLE CARD RATING (without full re-render) ==========
+        function updateCardRating(projectId, newRating) {
+            const card = document.querySelector(`.card[data-id="${projectId}"]`);
+            if (card) {
+                const starContainer = card.querySelector('.star-rating');
+                const stars = starContainer.querySelectorAll('i');
+                stars.forEach((star, index) => {
+                    if (index < newRating) {
+                        star.classList.remove('ri-star-line');
+                        star.classList.add('ri-star-fill', 'filled');
+                    } else {
+                        star.classList.remove('ri-star-fill', 'filled');
+                        star.classList.add('ri-star-line');
+                    }
+                });
+            }
+        }
+
+        // ========== EVENT HANDLERS ==========
+        // Search input with debounce
+        let searchTimeout;
+        searchInput.addEventListener('input', () => {
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(updateDisplay, 200);
+        });
+
+        // Sort change
+        sortSelect.addEventListener('change', updateDisplay);
+
+        // Add button
+        addBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+            document.getElementById('projectTitle').focus();
+        });
+
+        // Cancel button
+        cancelBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            addForm.reset();
+        });
+
+        // Close view modal button
+        closeViewBtn.addEventListener('click', closeViewModal);
+
+        // Close modals on overlay click
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                addForm.reset();
+            }
+        });
+
+        viewModalOverlay.addEventListener('click', (e) => {
+            if (e.target === viewModalOverlay) {
+                closeViewModal();
+            }
+        });
+
+        // Form submission
+        addForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = addForm.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="ri-loader-4-line"></i> SAVING...';
+            submitBtn.disabled = true;
+
+            try {
+                const projectData = {
+                    title: document.getElementById('projectTitle').value.trim(),
+                    author: document.getElementById('projectAuthor').value.trim(),
+                    url: document.getElementById('projectUrl').value.trim() || null,
+                    image: document.getElementById('projectImage').value.trim() || null,
+                    description: document.getElementById('projectDescription').value.trim(),
+                    category: document.getElementById('projectCategory').value
+                };
+
+                const newProject = await createProject(projectData);
+                
+                // Check if HTML file was provided
+                const htmlFileInput = document.getElementById('projectHtmlFile');
+                if (htmlFileInput && htmlFileInput.files.length > 0) {
+                    const file = htmlFileInput.files[0];
+                    const htmlContent = await file.text();
+                    await uploadProjectHtml(newProject.id, htmlContent);
+                }
+
+                updateDisplay();
+                
+                // Celebration!
+                createConfetti(window.innerWidth / 2, window.innerHeight / 2);
+                
+                modalOverlay.classList.remove('active');
+                addForm.reset();
+            } catch (err) {
+                alert('Failed to create project: ' + err.message);
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        });
+
+        // Star rating (event delegation) - API-BASED!
+        cardGrid.addEventListener('click', async (e) => {
+            // Handle star rating clicks
+            const star = e.target.closest('.star-rating i');
+            if (star) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const rating = parseInt(star.dataset.rating);
+                const projectId = star.closest('.star-rating').dataset.projectId;
+                
+                try {
+                    await updateProjectRating(projectId, rating);
+                    
+                    // Update just this card's stars without full re-render
+                    updateCardRating(projectId, rating);
+
+                    // Effects for high ratings!
+                    if (rating >= 4) {
+                        const rect = star.getBoundingClientRect();
+                        createConfetti(rect.left + rect.width / 2, rect.top);
+                    }
+                    if (rating === 5) {
+                        const rect = star.getBoundingClientRect();
+                        createMemeExplosion(rect.left + rect.width / 2, rect.top);
+                    }
+                } catch (err) {
+                    console.error('Failed to update rating:', err);
+                }
+                return;
+            }
+
+            // Handle open HTML button clicks
+            const openHtmlBtn = e.target.closest('.open-html-btn');
+            if (openHtmlBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                const projectId = openHtmlBtn.dataset.projectId;
+                window.open(`/projects/${projectId}.html`, '_blank');
+                return;
+            }
+
+            // Handle view button clicks
+            const viewBtn = e.target.closest('.view-project-btn');
+            if (viewBtn) {
+                e.preventDefault();
+                e.stopPropagation();
+                const projectId = viewBtn.dataset.projectId;
+                openViewModal(projectId);
+                return;
+            }
+
+            // Delete button
+            const deleteBtn = e.target.closest('.card-delete');
+            if (deleteBtn) {
+                const card = deleteBtn.closest('.card');
+                const projectId = card.dataset.id;
+                
+                if (confirm('🗑️ Are you sure you want to delete this project? This action cannot be undone!')) {
+                    try {
+                        await deleteProject(projectId);
+                        updateDisplay();
+                    } catch (err) {
+                        alert('Failed to delete project: ' + err.message);
+                    }
+                }
+            }
+        });
+
+        // View modal rating clicks
+        document.getElementById('viewModalRating').addEventListener('click', async (e) => {
+            const star = e.target.closest('i[data-rating]');
+            if (star) {
+                const rating = parseInt(star.dataset.rating);
+                const projectId = star.dataset.projectId;
+                
+                try {
+                    await updateProjectRating(projectId, rating);
+                    
+                    // Update modal stars
+                    const stars = document.querySelectorAll('#viewModalRating i');
+                    stars.forEach((s, index) => {
+                        if (index < rating) {
+                            s.classList.remove('ri-star-line');
+                            s.classList.add('ri-star-fill', 'filled');
+                        } else {
+                            s.classList.remove('ri-star-fill', 'filled');
+                            s.classList.add('ri-star-line');
+                        }
+                    });
+                    
+                    // Also update the card in background
+                    updateCardRating(projectId, rating);
+
+                    // Effects!
+                    if (rating >= 4) {
+                        const rect = star.getBoundingClientRect();
+                        createConfetti(rect.left, rect.top);
+                    }
+                    if (rating === 5) {
+                        const rect = star.getBoundingClientRect();
+                        createMemeExplosion(rect.left, rect.top);
+                    }
+                } catch (err) {
+                    console.error('Failed to update rating:', err);
+                }
+            }
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            // Escape to close modals
+            if (e.key === 'Escape') {
+                if (viewModalOverlay.classList.contains('active')) {
+                    closeViewModal();
+                } else if (modalOverlay.classList.contains('active')) {
+                    modalOverlay.classList.remove('active');
+                    addForm.reset();
+                }
+            }
+            // Ctrl/Cmd + K to focus search
+            if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                e.preventDefault();
+                searchInput.focus();
+                searchInput.select();
+            }
+        });
+
+        // ========== INITIALIZATION ==========
+        async function init() {
+            await loadProjects();
+            updateDisplay();
+            
+            // Log startup message with style
+            console.log('%c🚀 PELLE PELOTTOMAN VERSTAS LOADED! 🚀', 'color: #00ff00; font-size: 20px; font-weight: bold; background: #000; padding: 10px;');
+            console.log('%c📊 Projects loaded from server: ' + projects.length, 'color: #00ffff; font-size: 14px;');
+            console.log('%c💡 Tip: Press Ctrl+K to focus search', 'color: #ff00ff; font-size: 14px;');
+            console.log('%c🐕 Much code, very wow!', 'color: #ffff00; font-size: 14px;');
+        }
+
+        // Start the app
+        init();
+    </script>
+</body>
+</html>

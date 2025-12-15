@@ -1,0 +1,27 @@
+{
+  "name": "pelle-pelottoman-verstas",
+  "version": "1.0.0",
+  "description": "VibeCoder Showcase - A goofy platform to collect and rate vibe-coded hackathon submissions",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "hackathon",
+    "showcase",
+    "vibe-coding",
+    "retro"
+  ],
+  "author": "s4b3r",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "uuid": "^9.0.0",
+    "multer": "^1.4.5-lts.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
